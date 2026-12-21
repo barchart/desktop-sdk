@@ -1,0 +1,17 @@
+{
+    "stream": "cv-resnapshot.jsonl",
+    "rule": "A snapshot with volumeAtPrice starts the levels over, and later trades add to the new ones.",
+    "checkpoints": [
+        { "name": "after-second-snapshot", "afterLine": 5, "expect": { "cv": [{ "price": 5760, "volume": 7 }] } },
+        {
+            "name": "trade-after-reseed",
+            "afterLine": 6,
+            "expect": {
+                "cv": [
+                    { "price": 5760, "volume": 7 },
+                    { "price": 5760.25, "volume": 1 }
+                ]
+            }
+        }
+    ]
+}

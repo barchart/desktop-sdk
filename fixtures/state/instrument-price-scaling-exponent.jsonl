@@ -1,0 +1,6 @@
+{"subscriptionResponse":{"correlationId":"1","status":{"result":"SUCCESS"},"symbol":"J6Z26","marketId":"6001","subscriptionType":"ALL","numberOfDefinitions":1}}
+{"instrumentDefinition":{"marketId":"6001","instrumentType":"FUTURE","bookDepth":5,"symbol":"J6Z26","description":"Japanese Yen Dec '26","exchangeCode":"CME","minimumPriceIncrement":0.000004999999873689376,"timeZoneName":"America/Chicago","priceFormat":{"denominator":100000},"priceDenominator":10,"quantityDenominator":1,"priceScalingExponent":-4}}
+{"marketSnapshot":{"marketId":"6001","tradeDate":20261007,"open":{"price":"65000"},"last":{"transactionTime":"1791395998123456789","price":"65405","quantity":"1"}}}
+{"subscriptionResponse":{"correlationId":"2","status":{"result":"SUCCESS"},"symbol":"BTCZ26","marketId":"6002","subscriptionType":"ALL","numberOfDefinitions":1}}
+{"instrumentDefinition":{"marketId":"6002","instrumentType":"FUTURE","bookDepth":5,"symbol":"BTCZ26","description":"Bitcoin Dec '26","exchangeCode":"CME","minimumPriceIncrement":5,"timeZoneName":"America/Chicago","priceFormat":{"denominator":1},"priceDenominator":100,"quantityDenominator":1,"priceScalingExponent":2}}
+{"marketSnapshot":{"marketId":"6002","tradeDate":20261007,"open":{"price":"12000"},"last":{"transactionTime":"1791395998123456789","price":"12345","quantity":"1"}}}

@@ -7,7 +7,7 @@ Guidance for Claude Code (claude.ai/code) in `python/`, the Python SDK. The repo
 `barchart-desktop-sdk`: live market state on top of the Python Openfeed client, `openfeed` ([openfeed-org/sdk-python](https://github.com/openfeed-org/sdk-python)). It subscribes, applies snapshots and updates, and keeps quotes, order books and cumulative volume per instrument.
 
 - `src/barchart_desktop_sdk/__init__.py` is the only public entry; modules starting with `_` are internal.
-- `tests/`: pytest. `tests/helpers.py` builds protocol messages (protobuf constructors take nested dicts and enum names); `tests/fakes.py` replaces the Openfeed client with a fake.
+- `tests/`: pytest. `tests/helpers.py` builds protocol messages (protobuf constructors take nested dicts and enum names); `tests/fakes.py` replaces the Openfeed client with a fake. `test_state_fixtures.py` runs the repository's state fixtures (`../fixtures/state/`) through the instrument store, reading the state into the fixtures' camelCase shape; `tests/fixture_json.py` reads their JSON lines with the same rules as the TypeScript reader.
 - `examples/`: short programs, one task each, checked by mypy but not run. `examples/README.md` lists them.
 - `llms.txt`: the summary and links that AI assistants read ([llmstxt.org](https://llmstxt.org/)). A wheel only carries the package, so `src/barchart_desktop_sdk/llms.txt` is a copy that an assistant finds in `site-packages`; `tests/test_docs.py` keeps the two the same, and checks the files it links to exist.
 

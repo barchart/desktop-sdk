@@ -1,0 +1,28 @@
+{
+    "stream": "depth-snapshot.jsonl",
+    "rule": "A snapshot with priceLevels makes a book bookDepth long, filled with empty slots; each level goes to index level - 1 of its side, whatever the order of the levels. orderCount 0 is absent; a level without a side is ignored.",
+    "checkpoints": [
+        {
+            "name": "after-snapshot",
+            "afterLine": 3,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 10, "orderCount": 4 },
+                        { "price": 5749.75, "size": 20, "orderCount": null },
+                        { "price": 5749.5, "size": 30, "orderCount": 7 },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null }
+                    ],
+                    "asks": [
+                        { "price": 5750.25, "size": 11, "orderCount": 2 },
+                        { "price": 5750.5, "size": 21, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 5751.25, "size": 51, "orderCount": 1 }
+                    ]
+                }
+            }
+        }
+    ]
+}

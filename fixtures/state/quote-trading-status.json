@@ -1,0 +1,33 @@
+{
+    "stream": "quote-trading-status.jsonl",
+    "rule": "instrumentStatus in a snapshot and in updates: the trading status, the prior one, the status's session date and, from updates only, the time it changed. An update replaces the whole status, so one without dates clears them.",
+    "checkpoints": [
+        {
+            "name": "pre-open-snapshot",
+            "afterLine": 3,
+            "expect": {
+                "quote": {
+                    "session": { "tradeDate": "2026-10-07" },
+                    "status": { "trading": "PRE_OPEN", "prior": "CLOSE", "tradeDate": "2026-10-08", "time": null }
+                }
+            }
+        },
+        {
+            "name": "open",
+            "afterLine": 4,
+            "expect": {
+                "quote": { "status": { "trading": "OPEN", "prior": "PRE_OPEN", "tradeDate": "2026-10-08", "time": "2026-10-08T13:30:00.000Z" } }
+            }
+        },
+        {
+            "name": "halt-time-only",
+            "afterLine": 5,
+            "expect": { "quote": { "status": { "trading": "TRADING_HALT", "prior": "OPEN", "tradeDate": null, "time": "2026-10-08T15:00:00.000Z" } } }
+        },
+        {
+            "name": "close-no-dates",
+            "afterLine": 6,
+            "expect": { "quote": { "status": { "trading": "CLOSE", "prior": "TRADING_HALT", "tradeDate": null, "time": null } } }
+        }
+    ]
+}

@@ -1,0 +1,67 @@
+{
+    "stream": "depth-before-book.jsonl",
+    "rule": "Depth updates before the first snapshot are dropped. A snapshot without priceLevels makes no book; a depth update after it starts one from empty slots. A later snapshot without priceLevels keeps the book there is.",
+    "checkpoints": [
+        { "name": "update-before-snapshot", "afterLine": 3, "expect": { "quote": null, "book": null } },
+        { "name": "snapshot-without-levels", "afterLine": 4, "expect": { "book": null } },
+        {
+            "name": "update-starts-book",
+            "afterLine": 5,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 10, "orderCount": 1 },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null }
+                    ],
+                    "asks": [
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "snapshot-with-levels",
+            "afterLine": 6,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 10, "orderCount": 1 },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null }
+                    ],
+                    "asks": [
+                        { "price": 5750.25, "size": 11, "orderCount": 1 },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "snapshot-without-levels-keeps-book",
+            "afterLine": 8,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 12, "orderCount": 2 },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null }
+                    ]
+                }
+            }
+        }
+    ]
+}

@@ -1,0 +1,64 @@
+{
+    "stream": "quote-snapshot-full.jsonl",
+    "rule": "A complete marketSnapshot, every field of the record, scaled by priceDenominator 100. The previous session has no close, and the current session no prevSettle.",
+    "checkpoints": [
+        {
+            "name": "after-snapshot",
+            "afterLine": 3,
+            "expect": {
+                "quote": {
+                    "session": {
+                        "tradeDate": "2026-10-07",
+                        "open": 5740,
+                        "high": 5761.5,
+                        "low": 5730.5,
+                        "close": 5735,
+                        "closeTime": "2026-10-06T21:00:00.000Z",
+                        "closeTradeDate": "2026-10-06",
+                        "settle": 5734.75,
+                        "settleTime": "2026-10-06T21:30:00.000Z",
+                        "settleTradeDate": "2026-10-06",
+                        "settlePreliminary": false,
+                        "prevSettle": null,
+                        "prevSettleTime": null,
+                        "prevSettleTradeDate": null,
+                        "last": 5750.25,
+                        "lastTime": "2026-10-07T17:59:58.123Z",
+                        "lastTradeDate": "2026-10-07",
+                        "lastSize": 3,
+                        "lastTrade": 5750.25,
+                        "volume": 1234567,
+                        "openInterest": 2345678,
+                        "numberOfTrades": 45678
+                    },
+                    "previousSession": {
+                        "tradeDate": "2026-10-06",
+                        "open": 5710,
+                        "high": 5745,
+                        "low": 5700.25,
+                        "close": null,
+                        "closeTime": null,
+                        "closeTradeDate": null,
+                        "settle": 5734.75,
+                        "settleTime": "2026-10-06T21:30:00.000Z",
+                        "settleTradeDate": "2026-10-06",
+                        "settlePreliminary": false,
+                        "prevSettle": 5701.5,
+                        "prevSettleTime": "2026-10-05T21:30:00.000Z",
+                        "prevSettleTradeDate": "2026-10-05",
+                        "last": 5734,
+                        "lastTime": "2026-10-06T21:14:59.987Z",
+                        "lastTradeDate": "2026-10-06",
+                        "lastSize": 7,
+                        "lastTrade": null,
+                        "volume": 1111111,
+                        "openInterest": 2340000,
+                        "numberOfTrades": null
+                    },
+                    "bestBidOffer": { "bidPrice": 5750, "bidSize": 12, "bidOrderCount": 4, "askPrice": 5750.25, "askSize": 9, "askOrderCount": 3 },
+                    "status": { "trading": "OPEN", "prior": "PRE_OPEN", "tradeDate": "2026-10-07", "time": null }
+                }
+            }
+        }
+    ]
+}

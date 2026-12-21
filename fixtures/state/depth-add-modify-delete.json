@@ -1,0 +1,73 @@
+{
+    "stream": "depth-add-modify-delete.jsonl",
+    "rule": "depthPriceLevel inside the book: an add inserts at level - 1 and drops the last slot, a delete removes it and appends an empty slot, a modify replaces the slot, price included. A message's entries apply in order.",
+    "checkpoints": [
+        {
+            "name": "add-bid-2",
+            "afterLine": 4,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 10, "orderCount": 1 },
+                        { "price": 5749.9, "size": 15, "orderCount": null },
+                        { "price": 5749.75, "size": 20, "orderCount": 2 },
+                        { "price": 5749.5, "size": 30, "orderCount": 3 },
+                        { "price": 5749.25, "size": 40, "orderCount": 4 }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "delete-ask-2",
+            "afterLine": 5,
+            "expect": {
+                "book": {
+                    "asks": [
+                        { "price": 5750.25, "size": 11, "orderCount": 1 },
+                        { "price": 5750.75, "size": 31, "orderCount": 3 },
+                        { "price": 5751, "size": 41, "orderCount": 4 },
+                        { "price": 5751.25, "size": 51, "orderCount": 5 },
+                        { "price": 0, "size": 0, "orderCount": null }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "modify-bid-3",
+            "afterLine": 6,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 10, "orderCount": 1 },
+                        { "price": 5749.9, "size": 15, "orderCount": null },
+                        { "price": 5749.75, "size": 25, "orderCount": null },
+                        { "price": 5749.5, "size": 30, "orderCount": 3 },
+                        { "price": 5749.25, "size": 40, "orderCount": 4 }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "multiple-entries",
+            "afterLine": 7,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5749.9, "size": 15, "orderCount": null },
+                        { "price": 5749.75, "size": 25, "orderCount": null },
+                        { "price": 5749.5, "size": 30, "orderCount": 3 },
+                        { "price": 5749.25, "size": 40, "orderCount": 4 },
+                        { "price": 0, "size": 0, "orderCount": null }
+                    ],
+                    "asks": [
+                        { "price": 5750.2, "size": 5, "orderCount": 1 },
+                        { "price": 5750.25, "size": 11, "orderCount": 1 },
+                        { "price": 5750.75, "size": 31, "orderCount": 3 },
+                        { "price": 5751, "size": 41, "orderCount": 4 },
+                        { "price": 5751, "size": 99, "orderCount": 9 }
+                    ]
+                }
+            }
+        }
+    ]
+}

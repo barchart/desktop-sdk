@@ -1,0 +1,17 @@
+{
+    "stream": "cv-snapshot-seed.jsonl",
+    "rule": "The snapshot's volumeAtPrice seeds the cumulative volume in ascending price order, without levels for the prices in between.",
+    "checkpoints": [
+        {
+            "name": "after-snapshot",
+            "afterLine": 3,
+            "expect": {
+                "cv": [
+                    { "price": 5749.75, "volume": 5 },
+                    { "price": 5750.5, "volume": 10 },
+                    { "price": 5751, "volume": 3 }
+                ]
+            }
+        }
+    ]
+}

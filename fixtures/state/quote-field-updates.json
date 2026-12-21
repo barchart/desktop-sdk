@@ -1,0 +1,46 @@
+{
+    "stream": "quote-field-updates.jsonl",
+    "rule": "One marketUpdate per field of the current session: open, high, low, close, settlement (with and without dates), volume, openInterest, numberOfTrades and last. prevClose isn't modeled.",
+    "checkpoints": [
+        { "name": "open", "afterLine": 4, "expect": { "quote": { "session": { "open": 5740 } } } },
+        { "name": "high", "afterLine": 5, "expect": { "quote": { "session": { "high": 5761.5 } } } },
+        { "name": "low", "afterLine": 6, "expect": { "quote": { "session": { "low": 5730.5 } } } },
+        {
+            "name": "close",
+            "afterLine": 7,
+            "expect": { "quote": { "session": { "close": 5751, "closeTime": "2026-10-07T20:00:00.000Z", "closeTradeDate": "2026-10-07" } } }
+        },
+        {
+            "name": "settlement-preliminary",
+            "afterLine": 8,
+            "expect": {
+                "quote": {
+                    "session": {
+                        "settle": 5751.25,
+                        "settleTime": "2026-10-07T20:30:00.000Z",
+                        "settleTradeDate": "2026-10-07",
+                        "settlePreliminary": true
+                    }
+                }
+            }
+        },
+        { "name": "volume", "afterLine": 9, "expect": { "quote": { "session": { "volume": 2000000 } } } },
+        { "name": "open-interest", "afterLine": 10, "expect": { "quote": { "session": { "openInterest": 2400000 } } } },
+        { "name": "number-of-trades", "afterLine": 11, "expect": { "quote": { "session": { "numberOfTrades": 50000 } } } },
+        {
+            "name": "last",
+            "afterLine": 12,
+            "expect": { "quote": { "session": { "last": 5751.5, "lastSize": 6, "lastTime": "2026-10-07T20:59:59.000Z", "lastTradeDate": null } } }
+        },
+        {
+            "name": "prev-close-ignored",
+            "afterLine": 13,
+            "expect": { "quote": { "session": { "close": 5751, "prevSettle": null }, "previousSession": { "close": null } } }
+        },
+        {
+            "name": "settlement-without-dates",
+            "afterLine": 14,
+            "expect": { "quote": { "session": { "settle": 5752, "settleTime": null, "settleTradeDate": null, "settlePreliminary": false } } }
+        }
+    ]
+}

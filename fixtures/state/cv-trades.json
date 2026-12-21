@@ -1,0 +1,32 @@
+{
+    "stream": "cv-trades.jsonl",
+    "rule": "Trades away from session.last are added as they come; trades at session.last are summed and added last. New highs and lows add only their own levels, with none for the prices in between.",
+    "checkpoints": [
+        {
+            "name": "trades-around-last",
+            "afterLine": 4,
+            "expect": {
+                "quote": { "session": { "last": 5750.5, "lastSize": 5 } },
+                "cv": [
+                    { "price": 5750, "volume": 10 },
+                    { "price": 5750.25, "volume": 5 },
+                    { "price": 5750.5, "volume": 5 }
+                ]
+            }
+        },
+        {
+            "name": "new-high-and-low",
+            "afterLine": 5,
+            "expect": {
+                "quote": { "session": { "last": 5752, "lastSize": 1 } },
+                "cv": [
+                    { "price": 5749, "volume": 2 },
+                    { "price": 5750, "volume": 10 },
+                    { "price": 5750.25, "volume": 5 },
+                    { "price": 5750.5, "volume": 5 },
+                    { "price": 5752, "volume": 1 }
+                ]
+            }
+        }
+    ]
+}

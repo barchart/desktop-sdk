@@ -9,7 +9,7 @@ The Barchart Desktop SDK: live market state on top of an Openfeed client. It sub
 - `js/`: `@barchart/desktop-sdk-js`, TypeScript, on npm, on top of `@openfeed/sdk-js`. `js/CLAUDE.md` has its details.
 - `python/`: `barchart-desktop-sdk`, Python, on PyPI, on top of `openfeed`. `python/CLAUDE.md` has its details.
 
-At the root: what both share. `.github/` (CI, releases, code owners), `.githooks/` and `scripts/` (the git hooks and the commit check), the release-please config, and `LICENSE`, which each package ships a copy of (CI checks they're the same).
+At the root: what both share. `fixtures/` (the state fixtures every SDK runs, `js/docs/design.md` §9), `.github/` (CI, releases, code owners), `.githooks/` and `scripts/` (the git hooks and the commit check), the release-please config, and `LICENSE`, which each package ships a copy of (CI checks they're the same).
 
 The Openfeed clients are separate repositories, and not part of this one.
 

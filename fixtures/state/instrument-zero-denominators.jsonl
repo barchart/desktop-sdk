@@ -1,0 +1,3 @@
+{"subscriptionResponse":{"correlationId":"1","status":{"result":"SUCCESS"},"symbol":"XAZ26","marketId":"6101","subscriptionType":"ALL","numberOfDefinitions":1}}
+{"instrumentDefinition":{"marketId":"6101","instrumentType":"FUTURE","bookDepth":5,"symbol":"XAZ26","description":"Zero denominators, no price format","exchangeCode":"CME","minimumPriceIncrement":0.25,"timeZoneName":"America/Chicago","priceDenominator":0,"quantityDenominator":0}}
+{"marketSnapshot":{"marketId":"6101","tradeDate":20261007,"open":{"price":"1200"},"last":{"transactionTime":"1791395998123456789","price":"1234","quantity":"5"},"volume":{"volume":"777"}}}

@@ -1,0 +1,20 @@
+{
+    "stream": "cv-no-volume-at-price.jsonl",
+    "rule": "A snapshot without volumeAtPrice starts no cumulative volume, and trades don't start one. A later snapshot with volumeAtPrice starts it; a snapshot without volumeAtPrice keeps the levels there are.",
+    "checkpoints": [
+        { "name": "snapshot-without-vap", "afterLine": 3, "expect": { "cv": null } },
+        { "name": "trades-without-cv", "afterLine": 4, "expect": { "quote": { "session": { "last": 5750.25, "lastSize": 2 } }, "cv": null } },
+        { "name": "snapshot-with-vap", "afterLine": 5, "expect": { "cv": [{ "price": 5750, "volume": 4 }] } },
+        { "name": "snapshot-without-vap-keeps-cv", "afterLine": 6, "expect": { "cv": [{ "price": 5750, "volume": 4 }] } },
+        {
+            "name": "trades-after",
+            "afterLine": 7,
+            "expect": {
+                "cv": [
+                    { "price": 5750, "volume": 4 },
+                    { "price": 5750.5, "volume": 1 }
+                ]
+            }
+        }
+    ]
+}

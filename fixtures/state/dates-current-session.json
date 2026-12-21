@@ -1,0 +1,42 @@
+{
+    "stream": "dates-current-session.jsonl",
+    "rule": "A snapshot's status date is instrumentStatus.tradeDate when the snapshot has an instrumentStatus (0 is unset), and the snapshot's own tradeDate only when it has none. The session's date is always the snapshot's tradeDate. A status update replaces the status, its time included; other updates leave it.",
+    "checkpoints": [
+        {
+            "name": "no-instrument-status",
+            "afterLine": 3,
+            "expect": {
+                "quote": { "session": { "tradeDate": "2026-10-07" }, "status": { "trading": null, "tradeDate": "2026-10-07", "time": null } }
+            }
+        },
+        {
+            "name": "instrument-status-without-trade-date",
+            "afterLine": 4,
+            "expect": { "quote": { "session": { "tradeDate": "2026-10-08" }, "status": { "trading": "OPEN", "tradeDate": null, "time": null } } }
+        },
+        {
+            "name": "instrument-status-next-day",
+            "afterLine": 5,
+            "expect": {
+                "quote": { "session": { "tradeDate": "2026-10-08" }, "status": { "trading": "OPEN", "tradeDate": "2026-10-09", "time": null } }
+            }
+        },
+        {
+            "name": "status-update-time-only",
+            "afterLine": 6,
+            "expect": {
+                "quote": { "status": { "trading": "OPEN", "prior": "UNKNOWN_TRADING_STATUS", "tradeDate": null, "time": "2026-10-09T02:00:00.000Z" } }
+            }
+        },
+        {
+            "name": "unrelated-update",
+            "afterLine": 7,
+            "expect": {
+                "quote": {
+                    "session": { "tradeDate": "2026-10-08" },
+                    "status": { "trading": "OPEN", "tradeDate": null, "time": "2026-10-09T02:00:00.000Z" }
+                }
+            }
+        }
+    ]
+}

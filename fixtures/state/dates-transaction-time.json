@@ -1,0 +1,42 @@
+{
+    "stream": "dates-transaction-time.jsonl",
+    "rule": "A nanosecond transactionTime becomes a time truncated, not rounded, to the millisecond; only 0 is unset, so a time under a millisecond after the epoch is still a time. Each value keeps its own time and trade date, and an update writes both, so one without a time clears the time.",
+    "checkpoints": [
+        {
+            "name": "after-snapshot",
+            "afterLine": 3,
+            "expect": {
+                "quote": {
+                    "session": {
+                        "tradeDate": "2026-10-07",
+                        "lastTime": "2026-10-07T17:59:58.999Z",
+                        "lastTradeDate": "2026-10-07",
+                        "closeTime": null,
+                        "closeTradeDate": "2026-10-06",
+                        "settleTime": null,
+                        "settleTradeDate": "2026-10-06"
+                    },
+                    "previousSession": {
+                        "lastTime": "1970-01-01T00:00:00.000Z",
+                        "lastTradeDate": null,
+                        "settleTime": "2026-10-06T21:30:00.000Z",
+                        "settleTradeDate": "2026-10-06",
+                        "prevSettleTime": null,
+                        "prevSettleTradeDate": "2026-10-05"
+                    },
+                    "status": { "tradeDate": "2026-10-07" }
+                }
+            }
+        },
+        {
+            "name": "last-with-time",
+            "afterLine": 4,
+            "expect": { "quote": { "session": { "lastTime": "2026-10-07T18:00:01.000Z", "lastTradeDate": null } } }
+        },
+        {
+            "name": "last-with-trade-date-only",
+            "afterLine": 5,
+            "expect": { "quote": { "session": { "lastTime": null, "lastTradeDate": "2026-10-07" } } }
+        }
+    ]
+}
