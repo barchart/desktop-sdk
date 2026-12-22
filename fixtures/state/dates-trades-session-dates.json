@@ -1,0 +1,23 @@
+{
+    "stream": "dates-trades-session-dates.jsonl",
+    "rule": "The dates a trades update writes. session.prevSettlement is the previous session's settlement, and previousSession.settlement, applied after it, wins: price, time and trade date, so without dates both are null. Unlike in a snapshot, the previous session's settlement doesn't take the session's date.",
+    "checkpoints": [
+        {
+            "name": "after-trades",
+            "afterLine": 4,
+            "expect": {
+                "quote": {
+                    "session": {
+                        "last": 5753,
+                        "lastTime": "2026-10-07T18:00:05.000Z",
+                        "lastTradeDate": null,
+                        "settle": 5750,
+                        "settleTime": null,
+                        "settleTradeDate": "2026-10-07"
+                    },
+                    "previousSession": { "settle": 5734.9, "settleTime": null, "settleTradeDate": null }
+                }
+            }
+        }
+    ]
+}

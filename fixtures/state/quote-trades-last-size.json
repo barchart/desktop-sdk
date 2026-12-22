@@ -1,0 +1,12 @@
+{
+    "stream": "quote-trades-last-size.jsonl",
+    "rule": "After a trades update, lastSize is the summed size of the message's counted trades and corrections at session.last, not session.last's quantity. Without volumeAtPrice there is no cumulative volume.",
+    "checkpoints": [
+        {
+            "name": "sum-at-last",
+            "afterLine": 4,
+            "expect": { "quote": { "session": { "last": 5751, "lastSize": 7, "lastTime": "2026-10-07T18:00:01.000Z" } }, "cv": null }
+        },
+        { "name": "nothing-at-last", "afterLine": 5, "expect": { "quote": { "session": { "last": 5751.25, "lastSize": 0 } } } }
+    ]
+}

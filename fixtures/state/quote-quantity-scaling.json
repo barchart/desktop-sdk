@@ -1,0 +1,54 @@
+{
+    "stream": "quote-quantity-scaling.jsonl",
+    "rule": "quantityDenominator 10. A snapshot's last sizes, in both sessions, and every bbo size stay as sent; volume, open interest, book sizes, cumulative volumes and an update's sizes are floor(raw / 10), per trade in a trades update.",
+    "checkpoints": [
+        {
+            "name": "after-snapshot",
+            "afterLine": 3,
+            "expect": {
+                "quote": {
+                    "session": { "lastSize": 37, "volume": 1234, "openInterest": 9 },
+                    "previousSession": { "lastSize": 45, "volume": 0 },
+                    "bestBidOffer": { "bidSize": 25, "askSize": 31 }
+                },
+                "book": {
+                    "bids": [
+                        { "price": 5749.75, "size": 1, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null }
+                    ],
+                    "asks": [
+                        { "price": 5750, "size": 0, "orderCount": null },
+                        { "price": 0, "size": 0, "orderCount": null }
+                    ]
+                },
+                "cv": [{ "price": 5750, "volume": 12 }]
+            }
+        },
+        { "name": "last-update", "afterLine": 4, "expect": { "quote": { "session": { "lastSize": 3 } }, "cv": [{ "price": 5750, "volume": 15 }] } },
+        { "name": "volume-update", "afterLine": 5, "expect": { "quote": { "session": { "volume": 1235 } } } },
+        {
+            "name": "trades-update",
+            "afterLine": 6,
+            "expect": {
+                "quote": { "session": { "lastSize": 2 } },
+                "cv": [
+                    { "price": 5750, "volume": 15 },
+                    { "price": 5750.25, "volume": 2 }
+                ]
+            }
+        },
+        { "name": "bbo-update", "afterLine": 7, "expect": { "quote": { "bestBidOffer": { "bidSize": 25, "askSize": 31 } } } },
+        {
+            "name": "depth-update",
+            "afterLine": 8,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 2, "orderCount": null },
+                        { "price": 5749.75, "size": 1, "orderCount": null }
+                    ]
+                }
+            }
+        }
+    ]
+}

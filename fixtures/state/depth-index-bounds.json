@@ -1,0 +1,94 @@
+{
+    "stream": "depth-index-bounds.jsonl",
+    "rule": "With bookDepth 3, an entry applies only when level - 1 is inside its side, so both sides stay bookDepth long. An entry beyond the side, or with a negative level, is skipped and logged as an error; level 0 and an entry without a side are skipped.",
+    "checkpoints": [
+        {
+            "name": "add-at-length-is-skipped",
+            "afterLine": 4,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 10, "orderCount": 1 },
+                        { "price": 5749.75, "size": 20, "orderCount": 2 },
+                        { "price": 5749.5, "size": 30, "orderCount": 3 }
+                    ],
+                    "asks": [
+                        { "price": 5750.25, "size": 11, "orderCount": 1 },
+                        { "price": 5750.5, "size": 21, "orderCount": 2 },
+                        { "price": 5750.75, "size": 31, "orderCount": 3 }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "add-beyond-bound-is-skipped",
+            "afterLine": 5,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 10, "orderCount": 1 },
+                        { "price": 5749.75, "size": 20, "orderCount": 2 },
+                        { "price": 5749.5, "size": 30, "orderCount": 3 }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "modify-at-length-is-skipped",
+            "afterLine": 6,
+            "expect": {
+                "book": {
+                    "asks": [
+                        { "price": 5750.25, "size": 11, "orderCount": 1 },
+                        { "price": 5750.5, "size": 21, "orderCount": 2 },
+                        { "price": 5750.75, "size": 31, "orderCount": 3 }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "modify-beyond-bound-is-skipped",
+            "afterLine": 7,
+            "expect": {
+                "book": {
+                    "asks": [
+                        { "price": 5750.25, "size": 11, "orderCount": 1 },
+                        { "price": 5750.5, "size": 21, "orderCount": 2 },
+                        { "price": 5750.75, "size": 31, "orderCount": 3 }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "delete-at-length-is-skipped",
+            "afterLine": 8,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 10, "orderCount": 1 },
+                        { "price": 5749.75, "size": 20, "orderCount": 2 },
+                        { "price": 5749.5, "size": 30, "orderCount": 3 }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "level-zero-no-side-negative-are-skipped",
+            "afterLine": 9,
+            "expect": {
+                "book": {
+                    "bids": [
+                        { "price": 5750, "size": 10, "orderCount": 1 },
+                        { "price": 5749.75, "size": 20, "orderCount": 2 },
+                        { "price": 5749.5, "size": 30, "orderCount": 3 }
+                    ],
+                    "asks": [
+                        { "price": 5750.25, "size": 11, "orderCount": 1 },
+                        { "price": 5750.5, "size": 21, "orderCount": 2 },
+                        { "price": 5750.75, "size": 31, "orderCount": 3 }
+                    ]
+                }
+            }
+        }
+    ]
+}

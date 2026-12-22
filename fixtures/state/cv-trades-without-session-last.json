@@ -1,0 +1,11 @@
+{
+    "stream": "cv-trades-without-session-last.jsonl",
+    "rule": "A trades update without session.last changes neither the cumulative volume nor last and lastSize; its other session fields are still written.",
+    "checkpoints": [
+        {
+            "name": "trades-ignored",
+            "afterLine": 4,
+            "expect": { "quote": { "session": { "last": 5750, "lastSize": 1, "volume": 1000 } }, "cv": [{ "price": 5750, "volume": 10 }] }
+        }
+    ]
+}

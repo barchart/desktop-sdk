@@ -6,7 +6,7 @@ How the SDK works inside: for contributors, and for anyone porting it to another
 
 - **Protocol state, not interpretation.** The SDK keeps what Openfeed sends, scaled and grouped as the protocol groups it. Anything that interprets it stays out: derived fields such as a session-aware last price or a price change, enriched instrument data, spread aliases, computed analytics such as option Greeks. Applications build those on top.
 - **No new wire protocol.** The SDK speaks standard Openfeed, through each language's Openfeed client. The Barchart Desktop API sends standard Openfeed messages too.
-- **One spec, several languages.** TypeScript is the reference implementation. The reference and this document (and, once they're here, the fixtures of §9) are what other ports follow, so behavior is written down rather than left to the code.
+- **One spec, several languages.** TypeScript is the reference implementation. The reference, this document and the fixtures of §9 are what other ports follow, so behavior is written down rather than left to the code.
 - **A portable core.** The SDK depends only on the Openfeed client and `long`. No DOM (`window`, `document`), no date library. Its one wait is the opt-in coalescing interval (§7).
 - **One visible flow.** Subscribing and closing go through one loop (§5); messages go through one path (§3). No hidden deferrals, proxies or microtask tricks.
 
@@ -31,8 +31,9 @@ src/
     quote.ts           QuoteRecord: applySnapshot, applyUpdate
     book.ts            Book: emptyBook, bookFromSnapshot, applyDepth
     cumulative.ts      cumulative volume as ordered steps: seed, trades, last
-test/                  Vitest: reducers, formatting, store, registry, facade, coalescing
+test/                  Vitest: reducers, formatting, store, registry, facade, coalescing, and the state fixtures
 docs/                  the reference and this document
+../fixtures/state/     the state fixtures (§9), shared by every SDK
 ```
 
 ## 3. On top of the Openfeed client
@@ -146,8 +147,6 @@ One entry per `(service, subscription type, symbol)`, in two layers:
 
 ## 9. Portability and fixtures
 
-**Status:** the fixtures described here aren't in this repository yet. A first set of message streams exists internally and will move here, with a runner per SDK. Until then, each SDK's own tests check these rules.
-
 | Part | How it stays the same across languages |
 |---|---|
 | Reducers, scaling, price formatting | Pure functions, checked by **state fixtures** |
@@ -162,10 +161,14 @@ One entry per `(service, subscription type, symbol)`, in two layers:
 
 **API style:** the same names everywhere, in each language's idiom: listener interfaces in Java and C#, callables in Python, a handler interface in Go. Reactive or async wrappers (RxJS, `Flow`, `IAsyncEnumerable`, channels) are optional extras on top.
 
-**Fixture format:**
+**State fixtures** are in `fixtures/state/` at the repository's root, a stream and a case for each scenario; its `README.md` says how to write one. The TypeScript tests (`test/state-fixtures.test.ts`) and the Python tests (`python/tests/test_state_fixtures.py`) run them.
 
-- **Message streams:** JSON Lines, one `OpenfeedGatewayMessage` per line in protobuf's [standard JSON encoding](https://protobuf.dev/programming-guides/json/), which every language's protobuf library reads.
-- **Test cases:** JSON naming the stream, the instrument definition, and checkpoints `{ afterLine, expect: { quote | book | cv } }`.
+- **Message streams** (`<name>.jsonl`): JSON Lines, one `OpenfeedGatewayMessage` per line in protobuf's [standard JSON encoding](https://protobuf.dev/programming-guides/json/), which every language's protobuf library reads. A stream carries its instrument definitions.
+- **Test cases** (`<name>.json`): the stream, the rule the scenario checks, and checkpoints `{ name, afterLine, symbol?, expect: { quote?, book?, cv? } }`. Each checkpoint is the state of one market (`symbol`, when the stream defines more than one) after lines 1 to `afterLine`, read from the instrument store.
+    - `quote`: `null` when the market has no quote yet; otherwise the `QuoteRecord` groups and fields to check, and only those.
+    - `book`: `null` when the market has no book; otherwise the sides to check (`bids`, `asks`), each whole, with `orderCount` `null` when it's absent.
+    - `cv`: `null` when the market has no cumulative volume; otherwise every level, `{ price, volume }`, ascending by price.
+    - Times are ISO 8601 in UTC to the millisecond (`"2026-10-07T17:59:58.123Z"`), trade dates `"YYYY-MM-DD"`, trading statuses by name (`"OPEN"`), and a field the feed hasn't sent `null`.
 - **Transcripts:** JSON steps such as `subscribe`, `close`, `receive` and `reconnect`, each with the requests expected on the wire.
 - **Not YAML:** its implicit typing breaks `int64` values and symbols like `NO`.
 - **Scenarios** are small and hand-picked: a snapshot and the few updates that exercise one rule (a depth add at the last level, a trade correction at `last`, a settlement).

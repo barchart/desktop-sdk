@@ -1,0 +1,71 @@
+{
+    "stream": "quote-snapshot-replacement.jsonl",
+    "rule": "A second snapshot replaces every field: whatever it doesn't carry, the best bid and offer and the previous session included, becomes null.",
+    "checkpoints": [
+        {
+            "name": "after-second-snapshot",
+            "afterLine": 5,
+            "expect": {
+                "quote": {
+                    "session": {
+                        "tradeDate": "2026-10-08",
+                        "open": null,
+                        "high": null,
+                        "low": null,
+                        "close": null,
+                        "closeTime": null,
+                        "closeTradeDate": null,
+                        "settle": null,
+                        "settleTime": null,
+                        "settleTradeDate": null,
+                        "settlePreliminary": null,
+                        "prevSettle": null,
+                        "prevSettleTime": null,
+                        "prevSettleTradeDate": null,
+                        "last": 5760,
+                        "lastTime": "2026-10-08T14:00:00.500Z",
+                        "lastTradeDate": null,
+                        "lastSize": 2,
+                        "lastTrade": null,
+                        "volume": null,
+                        "openInterest": null,
+                        "numberOfTrades": null
+                    },
+                    "previousSession": {
+                        "tradeDate": null,
+                        "open": null,
+                        "high": null,
+                        "low": null,
+                        "close": null,
+                        "closeTime": null,
+                        "closeTradeDate": null,
+                        "settle": null,
+                        "settleTime": null,
+                        "settleTradeDate": null,
+                        "settlePreliminary": null,
+                        "prevSettle": null,
+                        "prevSettleTime": null,
+                        "prevSettleTradeDate": null,
+                        "last": null,
+                        "lastTime": null,
+                        "lastTradeDate": null,
+                        "lastSize": null,
+                        "lastTrade": null,
+                        "volume": null,
+                        "openInterest": null,
+                        "numberOfTrades": null
+                    },
+                    "bestBidOffer": {
+                        "bidPrice": null,
+                        "bidSize": null,
+                        "bidOrderCount": null,
+                        "askPrice": null,
+                        "askSize": null,
+                        "askOrderCount": null
+                    },
+                    "status": { "trading": null, "prior": null, "tradeDate": "2026-10-08", "time": null }
+                }
+            }
+        }
+    ]
+}

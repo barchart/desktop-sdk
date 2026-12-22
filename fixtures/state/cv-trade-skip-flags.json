@@ -1,0 +1,18 @@
+{
+    "stream": "cv-trade-skip-flags.jsonl",
+    "rule": "Trades flagged doesNotUpdateVolume or doesNotUpdateLast, in session 'T', or block trades count neither towards the cumulative volume nor towards lastSize. The last-price step is still applied, with 0.",
+    "checkpoints": [
+        { "name": "all-skipped", "afterLine": 4, "expect": { "quote": { "session": { "lastSize": 0 } }, "cv": [{ "price": 5750, "volume": 10 }] } },
+        {
+            "name": "counted-trade",
+            "afterLine": 5,
+            "expect": {
+                "quote": { "session": { "lastSize": 3 } },
+                "cv": [
+                    { "price": 5750, "volume": 10 },
+                    { "price": 5750.25, "volume": 3 }
+                ]
+            }
+        }
+    ]
+}

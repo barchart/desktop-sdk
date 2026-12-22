@@ -1,0 +1,11 @@
+{
+    "stream": "instrument-zero-denominators.jsonl",
+    "rule": "A priceDenominator or quantityDenominator of 0 counts as 1, and without a priceFormat the price scaling is 1, so raw values come through as they are.",
+    "checkpoints": [
+        {
+            "name": "after-snapshot",
+            "afterLine": 3,
+            "expect": { "quote": { "session": { "open": 1200, "last": 1234, "lastSize": 5, "volume": 777 } } }
+        }
+    ]
+}

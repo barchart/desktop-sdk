@@ -1,0 +1,31 @@
+{
+    "stream": "cv-cancel-correction.jsonl",
+    "rule": "A cancel subtracts at its price at once, even at session.last. A correction subtracts the original quantity at the original price and adds the corrected one, which is summed into the last-price step when its price is session.last. A cancel below the low makes a negative level.",
+    "checkpoints": [
+        {
+            "name": "cancels-and-corrections",
+            "afterLine": 4,
+            "expect": {
+                "quote": { "session": { "lastSize": 3 } },
+                "cv": [
+                    { "price": 5750, "volume": 7 },
+                    { "price": 5750.25, "volume": 10 },
+                    { "price": 5750.5, "volume": 12 }
+                ]
+            }
+        },
+        {
+            "name": "cancel-below-low",
+            "afterLine": 5,
+            "expect": {
+                "quote": { "session": { "lastSize": 0 } },
+                "cv": [
+                    { "price": 5749, "volume": -1 },
+                    { "price": 5750, "volume": 7 },
+                    { "price": 5750.25, "volume": 10 },
+                    { "price": 5750.5, "volume": 12 }
+                ]
+            }
+        }
+    ]
+}

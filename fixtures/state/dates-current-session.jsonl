@@ -1,0 +1,7 @@
+{"subscriptionResponse":{"correlationId":"1","status":{"result":"SUCCESS"},"symbol":"ESZ26","marketId":"5001","subscriptionType":"ALL","numberOfDefinitions":1}}
+{"instrumentDefinition":{"marketId":"5001","instrumentType":"FUTURE","bookDepth":5,"symbol":"ESZ26","description":"E-Mini S&P 500 Dec '26","exchangeCode":"CME","minimumPriceIncrement":0.25,"timeZoneName":"America/Chicago","priceFormat":{"denominator":100},"priceDenominator":100,"quantityDenominator":1}}
+{"marketSnapshot":{"marketId":"5001","tradeDate":20261007,"open":{"price":"574000"},"last":{"transactionTime":"1791395998123456789","price":"575025","quantity":"3"}}}
+{"marketSnapshot":{"marketId":"5001","tradeDate":20261008,"instrumentStatus":{"tradingStatus":"OPEN"},"open":{"price":"574000"},"last":{"transactionTime":"1791395998123456789","price":"575025","quantity":"3"}}}
+{"marketSnapshot":{"marketId":"5001","tradeDate":20261008,"instrumentStatus":{"tradingStatus":"OPEN","tradeDate":20261009},"open":{"price":"574000"},"last":{"transactionTime":"1791395998123456789","price":"575025","quantity":"3"}}}
+{"marketUpdate":{"marketId":"5001","instrumentStatus":{"transactionTime":"1791511200000000000","tradingStatus":"OPEN"}}}
+{"marketUpdate":{"marketId":"5001","bbo":{"bidPrice":"575000","bidQuantity":"1","offerPrice":"575025","offerQuantity":"1"}}}

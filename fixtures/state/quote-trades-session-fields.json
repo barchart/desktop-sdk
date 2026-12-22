@@ -1,0 +1,53 @@
+{
+    "stream": "quote-trades-session-fields.jsonl",
+    "rule": "A trades update with session and previousSession writes every session field it carries, and only those. previousSession.settlement is applied after session.prevSettlement, so it wins for the previous session's settlement. previousSession.last writes the previous session's last and its time, but not its lastSize.",
+    "checkpoints": [
+        {
+            "name": "full-session-update",
+            "afterLine": 4,
+            "expect": {
+                "quote": {
+                    "session": {
+                        "tradeDate": "2026-10-07",
+                        "open": 5741,
+                        "high": 5762,
+                        "low": 5729,
+                        "close": 5735,
+                        "last": 5753,
+                        "lastSize": 2,
+                        "lastTime": "2026-10-07T18:00:05.000Z",
+                        "lastTradeDate": null,
+                        "lastTrade": 5753,
+                        "volume": 1240000,
+                        "openInterest": 2345700,
+                        "numberOfTrades": 45700,
+                        "settle": 5750,
+                        "settlePreliminary": true,
+                        "settleTime": null,
+                        "settleTradeDate": "2026-10-07"
+                    },
+                    "previousSession": {
+                        "last": 5734.1,
+                        "lastTime": "2026-10-06T21:14:59.000Z",
+                        "lastTradeDate": null,
+                        "lastSize": 7,
+                        "open": 5710.1,
+                        "high": 5745.1,
+                        "low": 5700.1,
+                        "volume": 1111112,
+                        "openInterest": 2340001,
+                        "settle": 5734.9,
+                        "settleTime": null,
+                        "settleTradeDate": "2026-10-06",
+                        "prevSettle": 5701.5
+                    }
+                }
+            }
+        },
+        {
+            "name": "last-only-update",
+            "afterLine": 5,
+            "expect": { "quote": { "session": { "last": 5753.25, "lastSize": 1, "open": 5741, "volume": 1240000, "settle": 5750 } } }
+        }
+    ]
+}

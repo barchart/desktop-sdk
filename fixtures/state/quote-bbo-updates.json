@@ -1,0 +1,32 @@
+{
+    "stream": "quote-bbo-updates.jsonl",
+    "rule": "A bbo update before the first snapshot is dropped. Each bbo update writes all six fields; a side the message doesn't carry arrives as zeros (proto3), so 0 means no bid or no offer.",
+    "checkpoints": [
+        { "name": "update-before-snapshot", "afterLine": 3, "expect": { "quote": null } },
+        {
+            "name": "both-sides",
+            "afterLine": 5,
+            "expect": {
+                "quote": {
+                    "bestBidOffer": { "bidPrice": 5750.5, "bidSize": 5, "bidOrderCount": 2, "askPrice": 5750.75, "askSize": 8, "askOrderCount": 1 }
+                }
+            }
+        },
+        {
+            "name": "bid-side-deleted",
+            "afterLine": 6,
+            "expect": {
+                "quote": {
+                    "bestBidOffer": { "bidPrice": 0, "bidSize": 0, "bidOrderCount": 0, "askPrice": 5750.75, "askSize": 8, "askOrderCount": 1 }
+                }
+            }
+        },
+        {
+            "name": "both-sides-deleted",
+            "afterLine": 7,
+            "expect": {
+                "quote": { "bestBidOffer": { "bidPrice": 0, "bidSize": 0, "bidOrderCount": 0, "askPrice": 0, "askSize": 0, "askOrderCount": 0 } }
+            }
+        }
+    ]
+}

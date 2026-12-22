@@ -1,0 +1,39 @@
+{
+    "stream": "cv-last-update.jsonl",
+    "rule": "A marketUpdate.last adds its scaled quantity at its price, zero included.",
+    "checkpoints": [
+        {
+            "name": "last-with-size",
+            "afterLine": 4,
+            "expect": {
+                "quote": { "session": { "last": 5750.25, "lastSize": 4 } },
+                "cv": [
+                    { "price": 5750, "volume": 10 },
+                    { "price": 5750.25, "volume": 4 }
+                ]
+            }
+        },
+        {
+            "name": "last-with-zero-size",
+            "afterLine": 5,
+            "expect": {
+                "quote": { "session": { "lastSize": 0 } },
+                "cv": [
+                    { "price": 5750, "volume": 10 },
+                    { "price": 5750.25, "volume": 4 }
+                ]
+            }
+        },
+        {
+            "name": "last-without-quantity",
+            "afterLine": 6,
+            "expect": {
+                "quote": { "session": { "last": 5750, "lastSize": 0 } },
+                "cv": [
+                    { "price": 5750, "volume": 10 },
+                    { "price": 5750.25, "volume": 4 }
+                ]
+            }
+        }
+    ]
+}

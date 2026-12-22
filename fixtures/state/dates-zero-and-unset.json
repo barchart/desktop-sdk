@@ -1,0 +1,43 @@
+{
+    "stream": "dates-zero-and-unset.jsonl",
+    "rule": "A transactionTime or tradeDate of 0 is unset: null. In a snapshot, the previous session's settlement without a trade date takes the previous session's tradeDate; the current session's doesn't, and neither does prevSettlement.",
+    "checkpoints": [
+        {
+            "name": "after-snapshot",
+            "afterLine": 3,
+            "expect": {
+                "quote": {
+                    "session": {
+                        "last": 5750.25,
+                        "lastTime": null,
+                        "lastTradeDate": null,
+                        "close": null,
+                        "closeTime": null,
+                        "closeTradeDate": null,
+                        "settle": 5750,
+                        "settleTime": "2026-10-08T01:15:00.000Z",
+                        "settleTradeDate": null
+                    },
+                    "previousSession": {
+                        "settle": 5734.75,
+                        "settleTime": null,
+                        "settleTradeDate": "2026-10-06",
+                        "prevSettle": 5701.5,
+                        "prevSettleTime": null,
+                        "prevSettleTradeDate": null
+                    }
+                }
+            }
+        },
+        {
+            "name": "settlement-without-dates",
+            "afterLine": 4,
+            "expect": { "quote": { "session": { "settle": 5751, "settleTime": null, "settleTradeDate": null } } }
+        },
+        {
+            "name": "close-trade-date-only",
+            "afterLine": 5,
+            "expect": { "quote": { "session": { "close": 5752, "closeTime": null, "closeTradeDate": "2026-10-07" } } }
+        }
+    ]
+}

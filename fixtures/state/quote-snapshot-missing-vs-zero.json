@@ -1,0 +1,64 @@
+{
+    "stream": "quote-snapshot-missing-vs-zero.jsonl",
+    "rule": "A submessage that is present but zero (open, last, volume, numberOfTrades, a settlement with no price, an empty bbo) gives 0; one that is absent gives null, and so does every field of an empty previousSession.",
+    "checkpoints": [
+        {
+            "name": "after-snapshot",
+            "afterLine": 3,
+            "expect": {
+                "quote": {
+                    "session": {
+                        "tradeDate": "2026-10-07",
+                        "open": 0,
+                        "high": null,
+                        "low": null,
+                        "close": null,
+                        "closeTime": null,
+                        "closeTradeDate": null,
+                        "settle": 0,
+                        "settleTime": null,
+                        "settleTradeDate": null,
+                        "settlePreliminary": true,
+                        "prevSettle": null,
+                        "prevSettleTime": null,
+                        "prevSettleTradeDate": null,
+                        "last": 0,
+                        "lastTime": null,
+                        "lastTradeDate": null,
+                        "lastSize": 0,
+                        "lastTrade": null,
+                        "volume": 0,
+                        "openInterest": null,
+                        "numberOfTrades": 0
+                    },
+                    "previousSession": {
+                        "tradeDate": null,
+                        "open": null,
+                        "high": null,
+                        "low": null,
+                        "close": null,
+                        "closeTime": null,
+                        "closeTradeDate": null,
+                        "settle": null,
+                        "settleTime": null,
+                        "settleTradeDate": null,
+                        "settlePreliminary": null,
+                        "prevSettle": null,
+                        "prevSettleTime": null,
+                        "prevSettleTradeDate": null,
+                        "last": null,
+                        "lastTime": null,
+                        "lastTradeDate": null,
+                        "lastSize": null,
+                        "lastTrade": null,
+                        "volume": null,
+                        "openInterest": null,
+                        "numberOfTrades": null
+                    },
+                    "bestBidOffer": { "bidPrice": 0, "bidSize": 0, "bidOrderCount": 0, "askPrice": 0, "askSize": 0, "askOrderCount": 0 },
+                    "status": { "trading": null, "prior": null, "tradeDate": "2026-10-07", "time": null }
+                }
+            }
+        }
+    ]
+}
